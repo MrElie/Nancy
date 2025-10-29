@@ -103,8 +103,34 @@ export function PregnancyGame() {
 
   return (
     <div className="relative w-full min-h-screen overflow-hidden">
+      {/* Animated Background */}
+      <div className="fixed inset-0 -z-10">
+        <div className="absolute inset-0 bg-gradient-to-br from-pink-200 via-purple-200 to-blue-200 animate-gradient"></div>
+        
+        {/* Floating Shapes */}
+        <div className="absolute top-10 left-10 w-32 h-32 bg-pink-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
+        <div className="absolute top-40 right-10 w-32 h-32 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
+        <div className="absolute bottom-10 left-1/2 w-32 h-32 bg-blue-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000"></div>
+        <div className="absolute bottom-40 right-1/4 w-40 h-40 bg-yellow-200 rounded-full mix-blend-multiply filter blur-xl opacity-50 animate-blob animation-delay-1000"></div>
+        
+        {/* Subtle stars/particles */}
+        <div className="absolute inset-0 overflow-hidden">
+          {Array.from({ length: 20 }).map((_, i) => (
+            <div
+              key={i}
+              className="absolute w-1 h-1 bg-white rounded-full opacity-30 animate-twinkle"
+              style={{
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+                animationDelay: `${Math.random() * 3}s`,
+              }}
+            ></div>
+          ))}
+        </div>
+      </div>
+
       {/* Header */}
-      <div className="text-center py-8">
+      <div className="relative text-center py-8 z-10">
         <h1 className="text-4xl font-bold text-purple-600">
           Pop the Balloons! 🎈
         </h1>
@@ -114,7 +140,7 @@ export function PregnancyGame() {
       </div>
 
       {/* Game Area */}
-      <div className="relative w-full h-96 bg-gradient-to-b from-blue-100 to-pink-100 rounded-2xl mx-4 mb-8 border-4 border-purple-300 overflow-hidden shadow-lg">
+      <div className="relative w-full h-96 bg-gradient-to-b from-blue-100 to-pink-100 rounded-2xl mx-4 mb-8 border-4 border-purple-300 overflow-hidden shadow-lg z-10">
         {/* Balloons */}
         {balloons.map((balloon) => (
           <div
@@ -215,12 +241,67 @@ export function PregnancyGame() {
           }
         }
 
+        @keyframes blob {
+          0%, 100% {
+            transform: translate(0, 0) scale(1);
+          }
+          33% {
+            transform: translate(30px, -50px) scale(1.1);
+          }
+          66% {
+            transform: translate(-20px, 20px) scale(0.9);
+          }
+        }
+
+        @keyframes gradient {
+          0%, 100% {
+            background-position: 0% 50%;
+          }
+          50% {
+            background-position: 100% 50%;
+          }
+        }
+
+        @keyframes twinkle {
+          0%, 100% {
+            opacity: 0.3;
+          }
+          50% {
+            opacity: 0.8;
+          }
+        }
+
         .animate-confetti {
           animation: confettiFall 2s linear forwards;
         }
 
         .animate-zoomIn {
           animation: zoomIn 0.6s ease-out forwards;
+        }
+
+        .animate-blob {
+          animation: blob 7s infinite;
+        }
+
+        .animation-delay-1000 {
+          animation-delay: 1s;
+        }
+
+        .animation-delay-2000 {
+          animation-delay: 2s;
+        }
+
+        .animation-delay-4000 {
+          animation-delay: 4s;
+        }
+
+        .animate-gradient {
+          background-size: 200% 200%;
+          animation: gradient 8s ease infinite;
+        }
+
+        .animate-twinkle {
+          animation: twinkle 3s ease-in-out infinite;
         }
       `}</style>
     </div>
