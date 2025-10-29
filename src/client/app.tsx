@@ -1,12 +1,9 @@
+import { PregnancyGame } from "@/client/components/pregnancy-game";
+
 function App() {
   return (
-    <div className="min-h-screen w-full max-w-4xl mx-auto p-4">
-      {/* Replace this placeholder content with your app components */}
-      <div className="text-center mt-72">
-        <h1 className="text-2xl mb-4 opacity-50">
-          Building your new project...
-        </h1>
-      </div>
+    <div className="min-h-screen w-full bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
+      <PregnancyGame />
     </div>
   );
 }
